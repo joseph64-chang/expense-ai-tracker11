@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
+/* 全站顏色變數（固定明亮主題） */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #eef0f8;
+  --foreground: #1c1e2e;
+  --app: #f7f8fc;
+  --card: #ffffff;
+  --muted: #6b7085;
+  --brand: #5b5bf0;
+  --bar: #2a78d6;
+  --income: #0f8a5f;
 }
 
+/* 把變數註冊成 Tailwind 顏色，例如 bg-card、text-muted */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-app: var(--app);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-bar: var(--bar);
+  --color-income: var(--income);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* 卡片陰影：柔和、帶一點藍紫色 */
+@theme {
+  --shadow-card: 0 1px 2px rgb(30 35 90 / 0.04), 0 8px 24px -12px rgb(30 35 90 / 0.14);
 }
 
+/* 主視覺漸層：總覽卡與主要按鈕 */
+@utility bg-hero {
+  background-image: linear-gradient(135deg, #4f6bf6 0%, #6d55ee 55%, #9a4ddf 100%);
+}
+
+/* 頁面基本樣式與中文字型 */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
